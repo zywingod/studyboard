@@ -1,0 +1,22 @@
+import Link from "next/link";
+import { Group } from "@/lib/data";
+
+export default function GroupCard({ group }: { group: Group }) {    
+    const completedTasks = group.tasks.filter((task) => task.done).length;
+
+    return (
+    <Link 
+        href={`/groups/${group.id}`} 
+        className="block rounded-lg border p-4 hover:shadow-md transition-shadow"
+    > 
+        <h3 className="text-lg font-semibold">{group.name}</h3>
+        <p className="text-sm text-gray-500">{group.subject}</p>
+        <div className="mt-2 flex justify-between text-sm text-gray-600">
+            <span>{group.memberCount} members</span>
+            <span>
+                {completedTasks}/{group.tasks.length} tasks done!
+                </span>
+            </div>
+        </Link>
+    );
+}
