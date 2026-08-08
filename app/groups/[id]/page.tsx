@@ -3,14 +3,15 @@ import { getGroupById } from "@/lib/data";
 
 export default async function GroupPage({params}:{params:{id:string}}){
     const { id } = await params;
-    const group = getGroupById(id);
+    const group = await getGroupById(id);
     console.log(group);
 
-    function getTasks(id: string) {
-        return getGroupById(id)?.tasks;
+    async function getTasks(id: string) {
+        const group = await getGroupById(id);
+        return group?.tasks;
     }
 
-    const tasks = getTasks(id);
+    const tasks = await getTasks(id);
 
     return(
         <div className="p-6 max-w-2xl mx-auto border border-gray-700 rounded-lg">
